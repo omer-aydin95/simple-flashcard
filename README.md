@@ -62,4 +62,13 @@ Open [the production preview](http://localhost:4173/). This port has separate st
 
 - `npm test` runs the Vitest suite for selection, progress, shuffling, storage validation and CSV handling.
 - `npm run build` type-checks the app and tests and generates the production bundle.
-- `npm run test:e2e` tests that bundle in isolated Playwright contexts using port 4174. It uses Edge on Windows by default. On other systems first install Chromium with `npx playwright install chromium`. Set `BROWSER_CHANNEL` to override the browser channel. The tests cover mobile and desktop views, editing, study, persistence, download and import, a failed storage write, reset across tabs and restoring a backup.
+
+After `npm ci`, install Playwright's Chromium headless shell and run the browser suite.
+
+```sh
+npm run test:e2e:install
+npm run build
+npm run test:e2e
+```
+
+The install downloads the browser into `node_modules` by default, so run it again after a clean `npm ci`. Run the install and the tests inside the sandbox. The suite serves `dist/` on `127.0.0.1:4174`, blocks the Google Fonts stylesheet, and uses isolated browser contexts. It covers mobile and desktop views, editing, study, persistence, CSV download and import, failed storage writes, reset across tabs and restoring a backup. Screenshots are saved under `test-results/`.

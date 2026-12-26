@@ -1,20 +1,21 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type TestInfo } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-const shot = async (page: Page, file: string) => {
-  await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: 'test-results/' + file + '.png' })
+const shot = async (page: Page, testInfo: TestInfo, file: string) => {
+  await page.screenshot({ path: testInfo.outputPath(`${file}.png`) })
 }
 const noOverflow = async (page: Page) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
 }
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ context, page }) => {
+  // Keep page loads independent of outbound network access.
+  await context.route('https://fonts.googleapis.com/**', (route) => route.abort())
   await page.goto('/')
 })
 
-test('desktop deck, editor and two shuffled rounds', async ({ page }) => {
-  await shot(page, 'welcome')
+test('desktop deck, editor and two shuffled rounds', async ({ page }, testInfo) => {
+  await shot(page, testInfo, 'welcome')
   await button(page, 'Create deck').click()
   await page.getByLabel('Deck name').fill('Everyday')
   await page.getByRole('dialog').getByText('Create deck').click()
@@ -38,7 +39,7 @@ test('desktop deck, editor and two shuffled rounds', async ({ page }) => {
     expect(['雪', '海']).toContain(q)
     questions.push(q)
     await expect(page.getByText('例文')).toBeVisible()
-    if (!i) await shot(page, 'study')
+    if (!i) await shot(page, testInfo, 'study')
     await button(page, 'Show answer').click()
     await expect(page.locator('h1')).toHaveText(q === '海' ? 'Sea' : 'Snow')
     await expect(page.getByText('Reading')).toBeVisible()
@@ -60,9 +61,9 @@ test('desktop deck, editor and two shuffled rounds', async ({ page }) => {
   await expect(page.getByText('0 selected')).toBeVisible()
 })
 
-test('mobile filters, mixed decks, flexible limit and saved preferences', async ({ page }) => {
+test('mobile filters, mixed decks, flexible limit and saved preferences', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await shot(page, 'mobile')
+  await shot(page, testInfo, 'mobile')
   await noOverflow(page)
   await button(page, 'Add Vocabulary starter deck').click()
   await button(page, 'New deck').click()
@@ -71,7 +72,7 @@ test('mobile filters, mixed decks, flexible limit and saved preferences', async 
   await button(page, 'Filters').click()
   await page.getByLabel('Card limit').fill('2')
   await page.getByLabel('Pick randomly').check()
-  await shot(page, 'filters')
+  await shot(page, testInfo, 'filters')
   await button(page, 'Select 2 cards').click()
   await expect(button(page, 'Start study (2)')).toBeEnabled()
   await page.locator('li:not(.checked)').last().getByRole('checkbox').check()
@@ -88,18 +89,18 @@ test('mobile filters, mixed decks, flexible limit and saved preferences', async 
   await page.getByLabel('Never seen').uncheck()
   await page.getByLabel('Card limit').fill('0')
   await button(page, 'Select 3 cards').click()
-  await shot(page, 'list')
+  await shot(page, testInfo, 'list')
   await page.setViewportSize({ width: 1280, height: 900 })
-  await shot(page, 'desktop')
+  await shot(page, testInfo, 'desktop')
   await button(page, 'Start study (3)').click()
   await expect(button(page, 'Show answer')).toBeVisible()
   await page.reload()
   await expect(page.getByText('2 sessions', { exact: true })).toHaveCount(3)
 })
 
-test('narrow layouts, deck changes, and storage failure recovery', async ({ page }) => {
+test('narrow layouts, deck changes, and storage failure recovery', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 768, height: 1024 })
-  await shot(page, 'tablet')
+  await shot(page, testInfo, 'tablet')
   await noOverflow(page)
   await page.setViewportSize({ width: 320, height: 630 })
   await noOverflow(page)
@@ -130,7 +131,7 @@ test('narrow layouts, deck changes, and storage failure recovery', async ({ page
   await button(page, 'Stop study').click()
   await expect(page.getByText('1 session', { exact: true })).toHaveCount(10)
   await noOverflow(page)
-  await shot(page, 'narrow')
+  await shot(page, testInfo, 'narrow')
 })
 
 test('CSV download and import with preserved progress, reset across tabs', async ({ page, context }) => {

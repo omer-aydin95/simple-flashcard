@@ -8,7 +8,8 @@
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run src",
-    "test:e2e": "playwright test"
+    "test:e2e:install": "node --env-file=e2e/playwright.env node_modules/@playwright/test/cli.js install --only-shell chromium",
+    "test:e2e": "node --env-file=e2e/playwright.env node_modules/@playwright/test/cli.js test"
   },
   "dependencies": {
     "@lucide/vue": "^1.96.0",

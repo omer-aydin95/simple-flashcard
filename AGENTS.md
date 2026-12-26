@@ -9,7 +9,8 @@ Use npm from the repository root. See [README.md](README.md) for supported Node 
 - Run `npm ci` for a clean checkout. Keep `package-lock.json` in sync with dependency changes.
 - Run `npm run dev` at `http://localhost:5173/`. Changing the host or port opens a separate library.
 - Run `npm test` for Vitest and `npm run build` for type checking and the production bundle.
-- For UI, storage or CSV changes, run `npm run test:e2e` **after rebuilding**. Playwright serves the existing `dist/` on port 4174. It uses Edge on Windows. On other platforms, install Chromium with `npx playwright install chromium`.
+- Run `npm run test:e2e:install` after `npm ci` to install Playwright's Chromium headless shell into the workspace. Run both the browser install and the tests inside the sandbox.
+- For UI, storage or CSV changes, run `npm run test:e2e` **after rebuilding**. Playwright serves the existing `dist/` on port 4174 and launches the workspace browser headlessly.
 - Use isolated browser contexts and sample data for destructive tests. Never reset a user's library to verify a change.
 
 ## Where to make changes
