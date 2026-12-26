@@ -7,7 +7,7 @@ This file applies to the entire repository. Kotoba is a browser-only Japanese fl
 Use npm from the repository root. See [README.md](README.md) for supported Node versions, setup and CSV examples.
 
 - Run `npm ci` for a clean checkout. Keep `package-lock.json` in sync with dependency changes.
-- Run `npm run dev` at `http://localhost:5173/`. Changing the host or port opens a separate library.
+- Run `npm run dev` at `http://localhost:5173/` or `npm run preview` at `http://localhost:4173/` after building. Override either default with `-- --port <port>`. Changing the host or port opens a separate library.
 - Run `npm test` for Vitest and `npm run build` for type checking and the production bundle.
 - Run `npm run test:e2e:install` after `npm ci` to install Playwright's Chromium headless shell into the workspace. Run both the browser install and the tests inside the sandbox.
 - For UI, storage or CSV changes, run `npm run test:e2e` **after rebuilding**. Playwright serves the existing `dist/` on port 4174 and launches the workspace browser headlessly.

@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [Kotoba on localhost](http://localhost:5173/). The dev server uses a fixed port so a port change cannot silently open a different library. Stop the server with Ctrl+C.
+Open [Kotoba on localhost](http://localhost:5173/). To use a different port, run `npm run dev -- --port 5180` and open the URL Vite prints. Both dev and preview exit if the requested port is in use. Changing the port opens a separate browser library. Stop the server with Ctrl+C.
 
 ## Study
 
@@ -56,7 +56,7 @@ npm run build
 npm run preview
 ```
 
-Open [the production preview](http://localhost:4173/). This port has separate storage from the dev server. Serve the contents of `dist/` from a static HTTP server or upload them to a static host. For a Git-based host, set the build command to `npm run build` and publish directory to `dist`. Asset paths are relative to support subdirectories. Use HTTP or HTTPS to load the app.
+Open [the production preview](http://localhost:4173/). To use a different port, run `npm run preview -- --port 4180` and open the URL Vite prints. The default preview port has separate storage from the default dev port. Serve the contents of `dist/` from a static HTTP server or upload them to a static host. For a Git-based host, set the build command to `npm run build` and publish directory to `dist`. Asset paths are relative to support subdirectories. Use HTTP or HTTPS to load the app.
 
 ## Tests
 

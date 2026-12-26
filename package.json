@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5173 --strictPort",
+    "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview --port 4173 --strictPort",
+    "preview": "vite preview",
     "test": "vitest run src",
     "test:e2e:install": "node --env-file=e2e/playwright.env node_modules/@playwright/test/cli.js install --only-shell chromium",
     "test:e2e": "node --env-file=e2e/playwright.env node_modules/@playwright/test/cli.js test"
